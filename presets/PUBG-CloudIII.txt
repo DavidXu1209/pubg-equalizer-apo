@@ -1,6 +1,8 @@
-# PUBG starting preset for Equalizer APO + ReaComp x64.
+# PUBG preset: Distance - keeps loudness differences, which carry distance and floor cues.
 # Import into the active config; opening a separate editor tab does not activate it.
-# Threshold -18 dB; ratio 4:1; attack 0 ms; release 80 ms; knee 3 dB.
-# Wet +3 dB; dry muted; linked stereo; no lookahead; no EQ or surround.
+# 1) Presence EQ: +3 dB peak at 3.2 kHz, Q 0.9, so same-floor steps sound crisper than the muffled steps from other floors.
+# 2) Peak limiter only: threshold -6 dB, ratio 20:1, attack 0 ms, release 50 ms, knee 2 dB, wet 0 dB, no make-up gain.
+#    Anything quieter than -6 dBFS (footsteps) passes unchanged; only close gunshots and explosions are held down.
 # The manager replaces the default DLL path if ReaPlugs was installed elsewhere.
-VSTPlugin: Library "C:\Program Files\VSTPlugins\ReaPlugs\reacomp-standalone.dll" Thresh 0.12589254 Ratio 0.03030303 Attack 0 Release 0.016 Pre-comp 0 resvd 0 Lowpass 1 Hipass 0 SignIn 0 AudIn 0 Dry 0 Wet 1.41253754 PreviewF 0 "RMS size" 0 Knee 0.125 AutoMkUp 0 AutoRel 0 ClsAttk 1 AntiAls 0
+Filter: ON PK Fc 3200 Hz Gain 3 dB Q 0.9
+VSTPlugin: Library "C:\Program Files\VSTPlugins\ReaPlugs\reacomp-standalone.dll" Thresh 0.50118723 Ratio 0.19191919 Attack 0 Release 0.01 Pre-comp 0 resvd 0 Lowpass 1 Hipass 0 SignIn 0 AudIn 0 Dry 0 Wet 1 PreviewF 0 "RMS size" 0 Knee 0.08333333 AutoMkUp 0 AutoRel 0 ClsAttk 1 AntiAls 0
